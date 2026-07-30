@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080D18">
+<title>Deployment Successful — Thursday, 7:00 PM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080D18;--card:#111A2B;--line:#1F2B42;--console:#05090F;
+  --ink:#E7EDF7;--muted:#8494B0;
+  --blue:#4DA3FF;--mango:#FFB300;--magenta:#FF4D94;--green:#3FCF6E;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:700px;margin:0 auto;padding:0 20px 56px}
+
+.orgbar{border-bottom:1px solid var(--line);background:rgba(8,13,24,.82);backdrop-filter:blur(8px);position:sticky;top:0;z-index:40}
+.orgbar .inner{max-width:700px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.orgbar .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 10px var(--green)}
+.orgbar .org{font-weight:700}
+.orgbar .sep{color:var(--line)}
+.orgbar .env{color:var(--magenta);font-weight:700}
+.orgbar .right{margin-left:auto;color:var(--muted)}
+
+.hero{padding:46px 0 28px}
+.eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--line)}
+h1{font-family:var(--mono);font-weight:800;font-size:clamp(2rem,7.6vw,3.7rem);line-height:.94;letter-spacing:-.045em;margin:0;text-transform:uppercase}
+h1 .caret{color:var(--mango);animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-size:1.02rem;max-width:44ch;margin:16px 0 0;color:#B7C4DA}
+.lede b{font-weight:700;color:var(--mango)}
+
+.console{margin-top:24px;background:var(--console);border:1px solid var(--line);border-radius:12px;padding:15px;font-family:var(--mono);font-size:12px;line-height:1.72;color:#B4C2D8;overflow:hidden}
+.console .bar{display:flex;gap:6px;align-items:center;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid var(--line)}
+.console .bar i{width:10px;height:10px;border-radius:50%;background:#25314A;display:block}
+.console .bar span{margin-left:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#log{min-height:150px;margin:0;white-space:pre-wrap;word-break:break-word}
+#log .l{display:block}
+.ok{color:var(--green)}.warn{color:var(--mango)}.path{color:var(--blue)}.dim{color:#66748F}.done{color:#fff;font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:20px;overflow:hidden}
+.card > header{padding:11px 18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.02)}
+.card > header .api{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--blue)}
+.card > header .note{font-size:11px;color:var(--muted);margin-left:auto;font-family:var(--mono)}
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.fields .f{background:var(--card);padding:14px 18px}
+.fields .f.wide{grid-column:1/-1}
+.fields .k{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fields .v{font-size:1rem;font-weight:500}
+.fields .v small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;margin-top:2px}
+
+.rule{padding:13px 18px;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .a{color:var(--muted);font-size:.92rem}
+.rule .b{font-family:var(--mono);font-weight:700;font-size:1rem;letter-spacing:-.02em;margin-top:2px}
+.rule .b em{font-style:normal;color:var(--mango)}
+
+.rsvp{text-align:center;padding:28px 20px 32px}
+.rsvp h2{font-family:var(--mono);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:1.25rem;margin:0 0 8px}
+.rsvp p{max-width:38ch;margin:0 auto 20px;color:var(--muted);font-size:.95rem}
+.btnrow{position:relative;min-height:96px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:14px 26px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:transform .12s ease,background .12s ease}
+.btn:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
+.btn.yes{background:var(--blue);color:#05090F;box-shadow:0 0 28px -6px rgba(77,163,255,.55)}
+.btn.yes:hover{transform:translateY(-2px);background:#7CBCFF}
+.btn.no{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn.no:hover{color:var(--ink)}
+
+#errbox{display:none;margin:16px auto 0;max-width:440px;text-align:left;border:1px solid rgba(255,77,148,.4);background:rgba(255,77,148,.09);border-radius:9px;padding:12px 14px}
+#errbox .t{font-family:var(--mono);font-weight:700;font-size:.76rem;color:var(--magenta);word-break:break-word}
+#okbox{display:none;margin:16px auto 0;max-width:440px;text-align:left;border:1px solid rgba(63,207,110,.4);background:rgba(63,207,110,.09);border-radius:9px;padding:12px 14px}
+#okbox .t{font-family:var(--mono);font-weight:700;font-size:.76rem;color:var(--green);word-break:break-word}
+#errbox .big,#okbox .big{font-family:var(--mono);font-weight:800;font-size:1.02rem;letter-spacing:-.02em;margin-top:7px;color:var(--ink)}
+#errbox .d,#okbox .d{font-size:.87rem;margin-top:4px;color:var(--muted)}
+
+#toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-140%);background:var(--green);color:#05090F;border-radius:9px;padding:12px 18px;font-family:var(--mono);font-size:12.5px;font-weight:700;z-index:90;box-shadow:0 18px 40px -14px rgba(63,207,110,.5);transition:transform .34s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 32px);text-align:center}
+#toast.show{transform:translate(-50%,0)}
+
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.9}
+footer b{color:var(--ink)}
+
+@media (max-width:640px){
+  .fields{grid-template-columns:1fr}
+  .hero{padding:34px 0 22px}
+  .console{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<div class="orgbar">
+  <div class="inner">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="org">healthrx--prod</span>
+    <span class="sep">/</span>
+    <span class="env">Production</span>
+    <span class="right" id="status">Deploying…</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Change Set: Intern_To_Associate_v1</p>
+    <h1>Deployment<br>successful<span class="caret">_</span></h1>
+    <p class="lede">We went in as interns. We came out as Associate Developers. <b>Zero components failed.</b> This is your fault and we would like to buy you dinner about it.</p>
+
+    <div class="console">
+      <div class="bar"><i></i><i></i><i></i><span>deploy.log</span></div>
+      <pre id="log" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <article class="card">
+    <header>
+      <span class="api">PartyInvite__c</span>
+      <span class="note">Read only</span>
+    </header>
+    <div class="fields">
+      <div class="f wide">
+        <div class="k">Subject</div>
+        <div class="v">Dinner, for the people who never once said "figure it out yourself".</div>
+      </div>
+      <div class="f">
+        <div class="k">Date &amp; Time</div>
+        <div class="v">Thursday · 7:00 PM<small>Not Friday. We are not monsters.</small></div>
+      </div>
+      <div class="f">
+        <div class="k">Venue</div>
+        <div class="v">To be confirmed<small>Will be shared on the group.</small></div>
+      </div>
+      <div class="f">
+        <div class="k">Dress Code</div>
+        <div class="v">No lanyards, no laptop bags<small>Anyone who opens a laptop is buying dessert.</small></div>
+      </div>
+      <div class="f">
+        <div class="k">Bill Owner</div>
+        <div class="v">Ours. Field is locked.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <header>
+      <span class="api">Party_Rules__mdt</span>
+      <span class="note">Enforced at runtime</span>
+    </header>
+    <div>
+      <div class="rule">
+        <div class="a">Work items must be RFT by 3 PM Friday.</div>
+        <div class="b">You must be RFT by 7:00 PM Thursday. <em>Ready For Treat.</em></div>
+      </div>
+      <div class="rule">
+        <div class="a">The RFT cutoff is Friday, 3:00 PM.</div>
+        <div class="b">Your hangover is scheduled for <em>3:01 PM</em>.</div>
+      </div>
+      <div class="rule">
+        <div class="a">Code coverage can be under 90% today.</div>
+        <div class="b">Party coverage must be <em>100%</em>.</div>
+      </div>
+      <div class="rule">
+        <div class="a">Deployments are allowed to fail.</div>
+        <div class="b">Attendance is <em>not</em>.</div>
+      </div>
+      <div class="rule">
+        <div class="a">You can rollback a release.</div>
+        <div class="b">You cannot rollback <em>this RSVP</em>.</div>
+      </div>
+      <div class="rule">
+        <div class="a">"Ye toh 5 minute ka kaam hai" — you, every single time.</div>
+        <div class="b">It took us three weeks. Be there at <em>7:00 PM sharp</em>.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <header>
+      <span class="api">RSVP_Validation_Rule</span>
+      <span class="note">Active</span>
+    </header>
+    <div class="rsvp">
+      <h2>Approve this record</h2>
+      <p>Same as every approval we have sent you. This one has food at the end.</p>
+      <div class="btnrow">
+        <button class="btn yes" id="yes">Approve</button>
+        <button class="btn no" id="no">Reject</button>
+      </div>
+      <div id="errbox" role="alert">
+        <div class="t">FIELD_CUSTOM_VALIDATION_EXCEPTION, RSVP__c cannot be "Rejected": [RSVP__c]</div>
+        <div class="big" id="errbig">kuchu puchu 🥺 aisa mat karo na</div>
+        <div class="d" id="errsmall">Record could not be saved. Please correct the highlighted field — it is your calendar.</div>
+      </div>
+      <div id="okbox" role="status">
+        <div class="t">SUCCESS: 1 record saved · RSVP__c = "Approved"</div>
+        <div class="big">kuchu puchu tum aa rahe ho 🥳❤️</div>
+        <div class="d">Committed to the database and to our hearts. No rollback available. Thursday, 7:00 PM — please arrive hungry.</div>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    <b>NullPointerException at line 1 of our careers — resolved by you.</b><br>
+    That is the entire reason for Thursday.<br>
+    Deployed to production without a code review, by your former interns.
+  </footer>
+</div>
+
+<div id="toast" role="status">Approved 🎉 Thursday secured.</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var lines = [
+    ['*** Deploying Intern_To_Associate_v1 → healthrx--prod', 'dim'],
+    ['', 'dim'],
+    ['Deploying <span class="path">Gratitude.cls</span> ......... <span class="ok">OK</span>', ''],
+    ['Deploying <span class="path">Title__c</span> .............. <span class="ok">OK</span>', ''],
+    ['  <span class="dim">- removed value: "Intern"</span>', ''],
+    ['', 'dim'],
+    ['  SeniorPatienceTest ...... <span class="ok">PASS</span> <span class="dim">(100%)</span>', ''],
+    ['  ExplainingItAgainTest ... <span class="ok">PASS</span> <span class="dim">(x47)</span>', ''],
+    ['', 'dim'],
+    ['<span class="warn">WARNING</span>: RFT cutoff detected — Friday, 3:00 PM.', ''],
+    ['  <span class="dim">→ party rescheduled to Thursday. You are welcome.</span>', ''],
+    ['', 'dim'],
+    ['Succeeded: all · Failed: 0', ''],
+    ['<span class="done">Deploy complete. Now come to the party.</span>', '']
+  ];
+
+  var log = document.getElementById('log');
+  var statusEl = document.getElementById('status');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function push(item) {
+    var el = document.createElement('span');
+    el.className = 'l ' + (item[1] || '');
+    el.innerHTML = item[0] === '' ? '&nbsp;' : item[0];
+    log.appendChild(el);
+  }
+
+  function finish() {
+    statusEl.textContent = 'Deployed · 0 errors';
+    statusEl.style.color = 'var(--green)';
+    statusEl.style.fontWeight = '700';
+  }
+
+  if (reduce) {
+    lines.forEach(push);
+    finish();
+  } else {
+    var i = 0;
+    (function next() {
+      if (i >= lines.length) { finish(); return; }
+      push(lines[i]);
+      var pause = lines[i][0] === '' ? 80 : 200;
+      i++;
+      setTimeout(next, pause);
+    })();
+  }
+
+  var toast = document.getElementById('toast');
+  var yes = document.getElementById('yes');
+  var no = document.getElementById('no');
+  var errbox = document.getElementById('errbox');
+  var okbox = document.getElementById('okbox');
+  var toastTimer;
+
+  yes.addEventListener('click', function () {
+    yes.textContent = 'Approved ✓';
+    okbox.style.display = 'block';
+    errbox.style.display = 'none';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+  });
+
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function dodge() {
+    var x = (Math.random() * 170 - 85).toFixed(0);
+    var y = (Math.random() * 48 - 24).toFixed(0);
+    no.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+
+  if (finePointer && !reduce) { no.addEventListener('mouseenter', dodge); }
+
+  var pleas = [
+    ['kuchu puchu 🥺 aisa mat karo na',
+     'Record could not be saved. Please correct the highlighted field — it is your calendar.'],
+    ['bubu, tum aur kiski party mein jaa rahe ho 🥺',
+     'Mujhe pata hai tumhare paas aur bhi juniors hain. We saw the calendar invite. We have read access.'],
+    ['okay we will just keep asking 🥺',
+     'This is a while loop with no exit condition. It will hit the CPU limit before we do.']
+  ];
+  var big = document.getElementById('errbig');
+  var small = document.getElementById('errsmall');
+  var n = 0;
+
+  no.addEventListener('click', function () {
+    var msg = pleas[Math.min(n, pleas.length - 1)];
+    big.textContent = msg[0];
+    small.textContent = msg[1];
+    errbox.style.display = 'block';
+    okbox.style.display = 'none';
+    no.textContent = n === 0 ? 'Reject (blocked)' : 'Reject (still blocked)';
+    n++;
+  });
+})();
+</script>
+</body>
+</html>
